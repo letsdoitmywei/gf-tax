@@ -76,7 +76,7 @@ function renderBill(m) {
     `Week ${w.n}, ${range(w.from, w.to)}.`,
     `第 ${w.n} 周，${range(w.from, w.to)}。`,
   );
-  const head = `<div class="row th"><span>${t('What you did', '你们做的')}</span><span class="rate">${t('Each', '每个')}</span><span>${t('This week', '本周')}</span><span>${t('Costs me', '我要付')}</span></div>`;
+  const head = `<div class="row th"><span>${t('From you', '来自你们')}</span><span class="rate">${t('Each', '每个')}</span><span>${t('This week', '本周')}</span><span>${t('Costs me', '我要付')}</span></div>`;
   const rows = KINDS.map((k) => {
     const rate = Math.round(m.rates[k] * 100);
     return `<div class="row"><span class="what">${t(LABEL[k].en, LABEL[k].zh)}<small>${ringgit(rate)} ${t('each', '每个')}</small></span>`
