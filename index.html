@@ -50,7 +50,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .gnav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .gnav b{font-size:17px;font-weight:600;letter-spacing:-.02em}
 .gnav .left{display:flex;align-items:center;gap:16px;min-width:0}
-.gnav .home{font-size:14px;color:var(--link);white-space:nowrap;padding:12px 0}
+.gnav .home{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:-12px;margin-right:-12px;color:var(--ink);opacity:.8}
+.gnav .home:hover{opacity:1}
 .seg{display:inline-flex;background:var(--pill);border-radius:8px;padding:2px}
 .seg button{border:0;background:transparent;color:var(--ink);font:500 12px/1 var(--sys);min-height:26px;padding:0 12px;border-radius:6px;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--tile);box-shadow:0 1px 3px rgba(0,0,0,.12)}
@@ -129,7 +130,7 @@ footer p{max-width:62em}
 </head>
 <body>
 <header class="gnav"><div class="wrap">
-  <div class="left"><a class="home" href="https://letsdoitmywei.github.io/" data-zh="‹ 首页">‹ Home</a><b>GF Tax</b></div>
+  <div class="left"><a class="home" href="https://letsdoitmywei.github.io/" aria-label="Home" title="Home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9v11.5h13V9"/></svg></a><b>GF Tax</b></div>
   <div class="seg" role="group" aria-label="Language">
     <button type="button" id="lang-en" data-lang="en" aria-pressed="true">EN</button>
     <button type="button" id="lang-zh" data-lang="zh" aria-pressed="false">中文</button>
