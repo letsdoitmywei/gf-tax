@@ -17,7 +17,7 @@ Each week pays at most RM1,000. Anything over that rolls into the next week and 
 
 Weeks run Friday to Thursday from 4 Dec 2026. `data.json` is the only file you edit.
 
-1. In Instagram, open Professional dashboard → Insights → last 7 days, for the whole account. Fill in the current week's `counts`: `views`, `likes`, `saves`, `shares`, `reposts`.
+1. In Instagram, open Professional dashboard → Insights → last 7 days. Fill in the current week's `counts`: `views`, `likes`, `saves`, `shares`, `reposts`. **Stories don't count.** The account-wide totals include Stories, so use the breakdown by content type and keep only reels and posts. If Insights shows the split only as percentages, take total × (100% − Stories %) and round down.
 2. Set `followers` to the follower count shown on the profile. The page works out new follows as growth past the highest count so far, so lost followers who come back aren't paid twice.
 3. Run `npm test`. A typo, such as `"72"` or a date like `11/12/2026`, fails here and names the field.
 4. Pay the "Paying this week" amount by UOB transfer. Screen-record the transfer with the account number and her name blurred. Set the week's `paidOn` to the date, for example `"2026-12-11"`, and `bought` to `{ "en": "...", "zh": "..." }`.
