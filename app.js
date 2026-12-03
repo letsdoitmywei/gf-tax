@@ -74,7 +74,7 @@ function renderTiles(m) {
   $('t-warmup-note').innerHTML = t(
     `What my last couple reel would have cost: ${breakdown}. Paid on top of week 1, not counted in it.`,
     `我上一条情侣 Reel 的价格：${breakdown}。在第一周之外另付，不计入第一周。`,
-  ) + (wu.paidOn ? ` <b>${esc(t(`Paid in cash · ${day(wu.paidOn)}`, `已付现金 · ${day(wu.paidOn)}`))}</b>` : '');
+  ) + (wu.paidOn ? ` <b>${esc(t(`Sent by UOB transfer · ${day(wu.paidOn)}`, `已通过 UOB 转账 · ${day(wu.paidOn)}`))}</b>` : '');
 
   $('t-lifetime').textContent = ringgit(m.lifetimePaid);
 }

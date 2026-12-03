@@ -23,7 +23,7 @@ Weeks run Friday to Thursday from 4 Dec 2026. `data.json` is the only file you e
 4. Pay the "Paying this week" amount by UOB transfer. Screen-record the transfer with the account number and her name blurred. Set the week's `paidOn` to the date, for example `"2026-12-11"`, and `bought` to `{ "en": "...", "zh": "..." }`.
 5. Add the next week to `weeks`, with zero counts and the same `followers`. Commit and push. Pages updates in about a minute.
 
-After you pay the warm-up on camera, set `warmup.paidOn` to `"2026-12-04"`.
+After you transfer the RM203 warm-up on camera, set `warmup.paidOn` to `"2026-12-04"`.
 
 ## Files
 
