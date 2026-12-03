@@ -86,7 +86,7 @@ function renderBill(m) {
 
   const line = (k, v, cls = '') => `<dt class="${cls}">${k}</dt><dd class="num ${cls}">${v}</dd>`;
   $('bill-sum').innerHTML = [
-    line(t('She made this week', '她这周赚到'), ringgit(w.earned)),
+    line(t('Owed this week', '这周欠下'), ringgit(w.earned)),
     line(t('Left over from last week', '上周还欠'), ringgit(w.carryIn)),
     line(t('Most I send in a week', '每周最多给'), ringgit(m.cap)),
     line(t('To her this week', '这周转给她'), ringgit(w.due), 'total'),
@@ -99,13 +99,13 @@ function renderLog(m) {
   $('log').innerHTML = [...m.weeks].reverse().map((w) => {
     const counts = countLine(w.counts);
     const bought = w.bought
-      ? `<p class="bought"><span>${t('What she bought: ', '她买了：')}</span>${esc(t(w.bought.en, w.bought.zh))}</p>`
+      ? `<p class="bought"><span>${t('Where it went: ', '用在了：')}</span>${esc(t(w.bought.en, w.bought.zh))}</p>`
       : '';
     return `<article class="week">
       <div class="top"><h3>${t(`Week ${w.n}`, `第 ${w.n} 周`)} <span class="grey">· ${range(w.from, w.to)}</span></h3>${pill(status(w))}</div>
       <p class="counts">${counts}</p>
       <div class="figs">
-        ${fig(t('She made', '她赚到'), ringgit(w.earned))}
+        ${fig(t('Owed', '欠下'), ringgit(w.earned))}
         ${fig(t('From last week', '上周欠的'), ringgit(w.carryIn))}
         ${fig(t('Sent', '已转'), ringgit(w.due))}
         ${fig(t('Still owe', '还欠'), ringgit(w.carryOut), w.carryOut > 0 ? 'over' : '')}
