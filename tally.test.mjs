@@ -14,20 +14,21 @@ const week = (views, likes = 0, followers = 429, paidOn = null) => ({
 });
 const withWeeks = (...weeks) => ({ ...real, weeks });
 
-test('warm-up from the last couple reel is RM203.00 and stays out of the weekly cap', () => {
+test('warm-up from the last couple reel is RM312.00 and stays out of the weekly cap', () => {
   const t = tally(real);
-  assert.equal(ringgit(t.warmup.amount), 'RM203.00');
+  assert.equal(ringgit(t.warmup.amount), 'RM312.00');
   assert.equal(t.current.earned, 0);
   assert.equal(t.carried, 0);
 });
 
-test('2,180 views is exactly RM109.00', () => {
-  assert.equal(ringgit(tally(withWeeks(week(2180))).current.earned), 'RM109.00');
+test('every 10 views is RM1, so 2,180 views is exactly RM218.00', () => {
+  assert.equal(ringgit(tally(withWeeks(week(10))).current.earned), 'RM1.00');
+  assert.equal(ringgit(tally(withWeeks(week(2180))).current.earned), 'RM218.00');
 });
 
 test('a week under the cap is paid in full with nothing carried', () => {
   const w = tally(withWeeks(week(2500, 80))).current;
-  assert.equal(ringgit(w.due), 'RM205.00');
+  assert.equal(ringgit(w.due), 'RM330.00');
   assert.equal(w.carryOut, 0);
 });
 
@@ -47,9 +48,9 @@ test('carried debt is paid from the next week while there is room under the cap'
 
 test('a viral week leaves debt that clears over many weeks', () => {
   const t = tally(withWeeks(week(200000, 6000)));
-  assert.equal(ringgit(t.current.earned), 'RM16,000.00');
-  assert.equal(ringgit(t.carried), 'RM15,000.00');
-  assert.equal(t.weeksToClear, 15);
+  assert.equal(ringgit(t.current.earned), 'RM26,000.00');
+  assert.equal(ringgit(t.carried), 'RM25,000.00');
+  assert.equal(t.weeksToClear, 25);
 });
 
 test('follows come from follower growth, and regaining lost followers is not paid twice', () => {
@@ -61,7 +62,7 @@ test('follows come from follower growth, and regaining lost followers is not pai
 test('lifetime paid counts the warm-up and only weeks that were paid', () => {
   const data = withWeeks(week(2000, 0, 429, '2026-12-11'), week(4000));
   data.warmup = { ...data.warmup, paidOn: '2026-12-04' };
-  assert.equal(ringgit(tally(data).lifetimePaid), 'RM303.00');
+  assert.equal(ringgit(tally(data).lifetimePaid), 'RM512.00');
 });
 
 test('a typo in data.json fails loudly and names the field', () => {

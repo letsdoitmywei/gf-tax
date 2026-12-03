@@ -79,8 +79,11 @@ function renderBill(m) {
   const head = `<div class="row th"><span>${t('From you', '来自你们')}</span><span class="rate">${t('Each', '每个')}</span><span>${t('This week', '本周')}</span><span>${t('Costs me', '我要付')}</span></div>`;
   const rows = KINDS.map((k) => {
     const rate = Math.round(m.rates[k] * 100);
-    return `<div class="row"><span class="what">${t(LABEL[k].en, LABEL[k].zh)}<small>${ringgit(rate)} ${t('each', '每个')}</small></span>`
-      + `<span class="rate num grey">${ringgit(rate)}</span><span class="num">${n(w.counts[k])}</span><span class="num">${ringgit(rate * w.counts[k])}</span></div>`;
+    const per = rate < 100 && 100 % rate === 0 ? 100 / rate : 0;
+    const each = per ? `RM1 / ${per}` : ringgit(rate);
+    const note = per ? t(`RM1 every ${per} ${LABEL[k].en.toLowerCase()}`, `每 ${per} 个${LABEL[k].zh} RM1`) : `${ringgit(rate)} ${t('each', '每个')}`;
+    return `<div class="row"><span class="what">${t(LABEL[k].en, LABEL[k].zh)}<small>${note}</small></span>`
+      + `<span class="rate num grey">${each}</span><span class="num">${n(w.counts[k])}</span><span class="num">${ringgit(rate * w.counts[k])}</span></div>`;
   }).join('');
   $('bill').innerHTML = head + rows;
 
