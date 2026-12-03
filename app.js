@@ -40,11 +40,11 @@ function today() {
 }
 
 function status(week) {
-  if (week.paidOn) return { cls: 'paid', text: t(`Paid by UOB transfer · ${day(week.paidOn)}`, `已通过 UOB 转账 · ${day(week.paidOn)}`) };
+  if (week.paidOn) return { cls: 'paid', text: t(`Sent to her · ${day(week.paidOn)}`, `已转给她 · ${day(week.paidOn)}`) };
   const now = today();
   if (now < week.from) return { cls: '', text: t(`Starts ${day(week.from)}`, `${day(week.from)}开始`) };
-  if (now <= week.to) return { cls: 'live', text: t('Counting now', '统计中') };
-  return { cls: 'live', text: t('Waiting for transfer', '等待转账') };
+  if (now <= week.to) return { cls: 'live', text: t('Still counting', '还在数') };
+  return { cls: 'live', text: t('Sending soon', '马上转') };
 }
 
 function pill(s) {
@@ -64,19 +64,19 @@ function renderTiles(m) {
   $('t-carried').textContent = ringgit(m.carried);
   $('t-carried').classList.toggle('over', m.carried > 0);
   $('t-carried-note').innerHTML = m.carried > 0
-    ? t(`That's <b>about ${m.weeksToClear} more week${m.weeksToClear === 1 ? '' : 's'}</b> at the RM1,000 cap.`,
-        `按 RM1,000 上限，<b>还要大约 ${m.weeksToClear} 周</b>才能还清。`)
-    : t('Nothing over the cap yet.', '还没超过上限。');
+    ? t(`That's <b>about ${m.weeksToClear} more week${m.weeksToClear === 1 ? '' : 's'}</b> at RM1,000 a week.`,
+        `按每周 RM1,000，<b>还要大约 ${m.weeksToClear} 周</b>才能还清。`)
+    : t('Nothing yet. Go viral and see.', '暂时没有。爆一次试试。');
   $('t-lifetime').textContent = ringgit(m.lifetimePaid);
 }
 
 function renderBill(m) {
   const w = m.current;
   $('bill-sub').textContent = t(
-    `Week ${w.n}, ${range(w.from, w.to)}. Counts from Instagram Insights.`,
-    `第 ${w.n} 周，${range(w.from, w.to)}。数字来自 Instagram 洞察。`,
+    `Week ${w.n}, ${range(w.from, w.to)}.`,
+    `第 ${w.n} 周，${range(w.from, w.to)}。`,
   );
-  const head = `<div class="row th"><span>${t('Engagement', '互动')}</span><span class="rate">${t('Rate', '单价')}</span><span>${t('This week', '本周')}</span><span>${t('Amount', '金额')}</span></div>`;
+  const head = `<div class="row th"><span>${t('What you did', '你们做的')}</span><span class="rate">${t('Each', '每个')}</span><span>${t('This week', '本周')}</span><span>${t('Costs me', '我要付')}</span></div>`;
   const rows = KINDS.map((k) => {
     const rate = Math.round(m.rates[k] * 100);
     return `<div class="row"><span class="what">${t(LABEL[k].en, LABEL[k].zh)}<small>${ringgit(rate)} ${t('each', '每个')}</small></span>`
@@ -86,11 +86,11 @@ function renderBill(m) {
 
   const line = (k, v, cls = '') => `<dt class="${cls}">${k}</dt><dd class="num ${cls}">${v}</dd>`;
   $('bill-sum').innerHTML = [
-    line(t('Earned this week', '本周累积'), ringgit(w.earned)),
-    line(t('Carried in', '上周结转'), ringgit(w.carryIn)),
-    line(t('Weekly cap', '每周上限'), ringgit(m.cap)),
-    line(t('Paying this week', '本周付款'), ringgit(w.due), 'total'),
-    line(t('Carried forward', '结转到下周'), ringgit(w.carryOut), w.carryOut > 0 ? 'over' : ''),
+    line(t('She made this week', '她这周赚到'), ringgit(w.earned)),
+    line(t('Left over from last week', '上周还欠'), ringgit(w.carryIn)),
+    line(t('Most I send in a week', '每周最多给'), ringgit(m.cap)),
+    line(t('To her this week', '这周转给她'), ringgit(w.due), 'total'),
+    line(t('Still owe her', '还欠她'), ringgit(w.carryOut), w.carryOut > 0 ? 'over' : ''),
   ].join('');
 }
 
@@ -105,10 +105,10 @@ function renderLog(m) {
       <div class="top"><h3>${t(`Week ${w.n}`, `第 ${w.n} 周`)} <span class="grey">· ${range(w.from, w.to)}</span></h3>${pill(status(w))}</div>
       <p class="counts">${counts}</p>
       <div class="figs">
-        ${fig(t('Earned', '累积'), ringgit(w.earned))}
-        ${fig(t('Carried in', '上周结转'), ringgit(w.carryIn))}
-        ${fig(t('Paid', '付款'), ringgit(w.due))}
-        ${fig(t('Carried forward', '结转'), ringgit(w.carryOut), w.carryOut > 0 ? 'over' : '')}
+        ${fig(t('She made', '她赚到'), ringgit(w.earned))}
+        ${fig(t('From last week', '上周欠的'), ringgit(w.carryIn))}
+        ${fig(t('Sent', '已转'), ringgit(w.due))}
+        ${fig(t('Still owe', '还欠'), ringgit(w.carryOut), w.carryOut > 0 ? 'over' : '')}
       </div>${bought}
     </article>`;
   }).join('') + renderWarmup(m, fig);
@@ -117,16 +117,16 @@ function renderLog(m) {
 function renderWarmup(m, fig) {
   const wu = m.warmup;
   const s = wu.paidOn
-    ? { cls: 'paid', text: t(`Sent by UOB transfer · ${day(wu.paidOn)}`, `已通过 UOB 转账 · ${day(wu.paidOn)}`) }
-    : { cls: '', text: t(`Paying ${day(m.weeks[0].from)}`, `${day(m.weeks[0].from)}支付`) };
+    ? { cls: 'paid', text: t(`Sent to her · ${day(wu.paidOn)}`, `已转给她 · ${day(wu.paidOn)}`) }
+    : { cls: '', text: t(`Sending ${day(m.weeks[0].from)}`, `${day(m.weeks[0].from)}转`) };
   return `<article class="week">
     <div class="top"><h3>${t('Warm-up bonus 💸', '热身红包 💸')} <span class="grey">· ${t('my last couple reel', '上一条情侣 Reel')}</span></h3>${pill(s)}</div>
     <p class="counts">${countLine(wu.counts)}</p>
     <div class="figs">
       ${fig(t('Bonus', '红包'), ringgit(wu.amount))}
-      ${fig(t('Paid', '付款'), ringgit(wu.paidOn ? wu.amount : 0))}
+      ${fig(t('Sent', '已转'), ringgit(wu.paidOn ? wu.amount : 0))}
     </div>
-    <p class="bought"><span>${t('Paid on top of week 1. Not counted in it or the RM1,000 cap.', '在第一周之外另付，不计入第一周，也不算进 RM1,000 上限。')}</span></p>
+    <p class="bought"><span>${t("Extra, on top of week 1. Doesn't count toward the RM1,000.", '第一周之外额外给的，不算进 RM1,000。')}</span></p>
   </article>`;
 }
 
