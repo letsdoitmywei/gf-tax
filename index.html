@@ -39,6 +39,10 @@ a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
 .wrap{max-width:980px;margin:0 auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
 .band{padding-block:72px}
 .band.alt{background:var(--alt)}
+/* Always-black section, like Beijing's plan section: same look in both themes. */
+.dark{background:#000;color:#f5f5f7;--ink:#f5f5f7;--grey:#a1a1a6;--tile:#1c1c1e;--hair:#424245;--pill:rgba(118,118,128,.24);--over:#ff9f0a;--ok:#30d158;--link:#2997ff}
+.soft{color:var(--grey)}
+.head h2 .soft{display:inline-block}
 
 /* Nav */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--nav)}
@@ -65,14 +69,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .pill.paid .dot{background:var(--ok)}
 
 /* Tiles */
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .tile{background:var(--tile);border-radius:28px;padding:32px 28px;display:flex;flex-direction:column;gap:6px}
-.tile .k{font-size:14px;font-weight:600;color:var(--grey);letter-spacing:-.01em}
+.tile .k{font-size:17px;font-weight:600;color:var(--ink);letter-spacing:-.02em}
 .tile .v{font-size:clamp(34px,4.4vw,44px);font-weight:700;letter-spacing:-.03em;line-height:1.1}
 .tile .v.over{color:var(--over)}
 .tile .note{font-size:15px;line-height:1.4;color:var(--grey);margin-top:6px}
 .tile .note b{color:var(--ink);font-weight:600}
-@media (max-width:820px){.tiles{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.tiles{grid-template-columns:minmax(0,1fr)}}
 
 /* Section heads */
 .head{display:flex;flex-direction:column;gap:8px;margin-bottom:32px}
@@ -133,7 +137,7 @@ footer p{max-width:62em}
 <div class="demo" id="demo" hidden><div class="wrap"><span data-zh="示例数据，包括一周爆火。">Example numbers, including one viral week.</span> <a href="#" id="demo-exit" data-zh="看真实账单">See the real tally</a></div></div>
 
 <main id="app">
-  <section class="hero"><div class="wrap">
+  <section class="hero dark"><div class="wrap">
     <p class="eyebrow" id="hero-week">Week 1</p>
     <h1 data-zh="每个播放 = 给女朋友的钱。">Every view = money for my gf.</h1>
     <p class="sub" data-zh="@callmebb97 上每个播放、点赞、收藏、分享、转发和新关注，都是我付给她的钱。">Every view, like, save, share, repost and new follow on @callmebb97 is money I pay her.</p>
@@ -145,17 +149,12 @@ footer p{max-width:62em}
   <section class="band alt"><div class="wrap">
     <div class="tiles">
       <div class="tile">
-        <span class="k" data-zh="欠款结转">Carried forward</span>
+        <span class="k"><span data-zh="欠款结转。">Carried forward.</span> <span class="soft" data-zh="我不会忘。">I'll never forget.</span></span>
         <span class="v num" id="t-carried">RM0.00</span>
         <p class="note" id="t-carried-note"></p>
       </div>
       <div class="tile">
-        <span class="k" data-zh="热身红包 💸">Warm-up bonus 💸</span>
-        <span class="v num" id="t-warmup">RM203.00</span>
-        <p class="note" id="t-warmup-note"></p>
-      </div>
-      <div class="tile">
-        <span class="k" data-zh="累计已付">Lifetime paid</span>
+        <span class="k"><span data-zh="累计已付。">Lifetime paid.</span> <span class="soft" data-zh="到目前为止。">To her, so far.</span></span>
         <span class="v num" id="t-lifetime">RM0.00</span>
       </div>
     </div>
@@ -163,7 +162,7 @@ footer p{max-width:62em}
 
   <section class="band"><div class="wrap">
     <div class="head">
-      <h2 data-zh="本周账单。">This week's bill.</h2>
+      <h2><span data-zh="本周账单。">This week's bill.</span> <span class="soft" data-zh="数量 × 单价。">Count × rate.</span></h2>
       <p id="bill-sub"></p>
     </div>
     <div class="bill" id="bill"></div>
@@ -172,8 +171,8 @@ footer p{max-width:62em}
 
   <section class="band alt"><div class="wrap">
     <div class="head">
-      <h2 data-zh="每周记录。">Week by week.</h2>
-      <p data-zh="每周五结算。她买了什么，都写在这里。">Settled every Friday, with what she spent it on.</p>
+      <h2><span data-zh="每周记录。">Week by week.</span> <span class="soft" data-zh="还有她买了什么。">And what she bought.</span></h2>
+      <p data-zh="每周五结算。">Settled every Friday.</p>
     </div>
     <div class="log" id="log"></div>
   </div></section>

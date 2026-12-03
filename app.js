@@ -64,26 +64,17 @@ function renderTiles(m) {
   $('t-carried').textContent = ringgit(m.carried);
   $('t-carried').classList.toggle('over', m.carried > 0);
   $('t-carried-note').innerHTML = m.carried > 0
-    ? t(`I'll never forget. That's <b>about ${m.weeksToClear} more week${m.weeksToClear === 1 ? '' : 's'}</b> at the RM1,000 cap.`,
-        `我不会忘。按 RM1,000 上限，<b>还要大约 ${m.weeksToClear} 周</b>才能还清。`)
-    : t("Nothing over the cap yet. If it happens, I'll never forget.", '还没超过上限。真超了，我不会忘。');
-
-  const wu = m.warmup;
-  $('t-warmup').textContent = ringgit(wu.amount);
-  const breakdown = countLine(wu.counts);
-  $('t-warmup-note').innerHTML = t(
-    `What my last couple reel would have cost: ${breakdown}. Paid on top of week 1, not counted in it.`,
-    `我上一条情侣 Reel 的价格：${breakdown}。在第一周之外另付，不计入第一周。`,
-  ) + (wu.paidOn ? ` <b>${esc(t(`Sent by UOB transfer · ${day(wu.paidOn)}`, `已通过 UOB 转账 · ${day(wu.paidOn)}`))}</b>` : '');
-
+    ? t(`That's <b>about ${m.weeksToClear} more week${m.weeksToClear === 1 ? '' : 's'}</b> at the RM1,000 cap.`,
+        `按 RM1,000 上限，<b>还要大约 ${m.weeksToClear} 周</b>才能还清。`)
+    : t('Nothing over the cap yet.', '还没超过上限。');
   $('t-lifetime').textContent = ringgit(m.lifetimePaid);
 }
 
 function renderBill(m) {
   const w = m.current;
   $('bill-sub').textContent = t(
-    `Week ${w.n}, ${range(w.from, w.to)}. Every line is the count from Instagram times the rate.`,
-    `第 ${w.n} 周，${range(w.from, w.to)}。每一行 = Instagram 上的数字 × 单价。`,
+    `Week ${w.n}, ${range(w.from, w.to)}. Counts from Instagram Insights.`,
+    `第 ${w.n} 周，${range(w.from, w.to)}。数字来自 Instagram 洞察。`,
   );
   const head = `<div class="row th"><span>${t('Engagement', '互动')}</span><span class="rate">${t('Rate', '单价')}</span><span>${t('This week', '本周')}</span><span>${t('Amount', '金额')}</span></div>`;
   const rows = KINDS.map((k) => {
@@ -120,7 +111,23 @@ function renderLog(m) {
         ${fig(t('Carried forward', '结转'), ringgit(w.carryOut), w.carryOut > 0 ? 'over' : '')}
       </div>${bought}
     </article>`;
-  }).join('');
+  }).join('') + renderWarmup(m, fig);
+}
+
+function renderWarmup(m, fig) {
+  const wu = m.warmup;
+  const s = wu.paidOn
+    ? { cls: 'paid', text: t(`Sent by UOB transfer · ${day(wu.paidOn)}`, `已通过 UOB 转账 · ${day(wu.paidOn)}`) }
+    : { cls: '', text: t(`Paying ${day(m.weeks[0].from)}`, `${day(m.weeks[0].from)}支付`) };
+  return `<article class="week">
+    <div class="top"><h3>${t('Warm-up bonus 💸', '热身红包 💸')} <span class="grey">· ${t('my last couple reel', '上一条情侣 Reel')}</span></h3>${pill(s)}</div>
+    <p class="counts">${countLine(wu.counts)}</p>
+    <div class="figs">
+      ${fig(t('Bonus', '红包'), ringgit(wu.amount))}
+      ${fig(t('Paid', '付款'), ringgit(wu.paidOn ? wu.amount : 0))}
+    </div>
+    <p class="bought"><span>${t('Paid on top of week 1. Not counted in it or the RM1,000 cap.', '在第一周之外另付，不计入第一周，也不算进 RM1,000 上限。')}</span></p>
+  </article>`;
 }
 
 function translateStatic() {
