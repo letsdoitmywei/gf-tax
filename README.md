@@ -11,7 +11,7 @@ Every view, like, save, share, repost and new follow on [@callmebb97](https://ww
 | Repost | RM4 |
 | New follow | RM6 |
 
-Each week pays at most RM1,000. Anything over that rolls into the next week and is paid whenever a week has room under the cap. The RM312 warm-up bonus comes from the last couple reel and is paid on top of week 1, outside the cap.
+Each week pays at most RM500 (`weeklyCap` in `data.json`). Anything over that rolls into the next week and is paid whenever a week has room under the cap. The RM312 warm-up bonus comes from the last couple reel and is paid on top of week 1, outside the cap.
 
 ## Weekly routine (every Friday)
 

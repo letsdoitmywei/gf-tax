@@ -64,9 +64,10 @@ function renderTiles(m) {
   $('t-carried').textContent = ringgit(m.carried);
   $('t-carried').classList.toggle('over', m.carried > 0);
   $('t-carried-note').innerHTML = m.carried > 0
-    ? t(`That's <b>about ${m.weeksToClear} more week${m.weeksToClear === 1 ? '' : 's'}</b> at RM1,000 a week.`,
-        `按每周 RM1,000，<b>还要大约 ${m.weeksToClear} 周</b>才能还清。`)
-    : t('Nothing yet. Go viral and see.', '暂时没有。爆一次试试。');
+    ? t(`That's <b>about ${m.weeksToClear} more week${m.weeksToClear === 1 ? '' : 's'}</b> at ${ringgit(m.cap)} a week. I'll pay it off faster once I have more income.`,
+        `按每周 ${ringgit(m.cap)}，<b>还要大约 ${m.weeksToClear} 周</b>才能还清。等我收入多了，会还得更快。`)
+    : t(`Anything over ${ringgit(m.cap)} a week lands here. I promise to clear it once I have more income.`,
+        `每周超过 ${ringgit(m.cap)} 的部分记在这里。等我收入多了，一定还清。`);
   $('t-lifetime').textContent = ringgit(m.lifetimePaid);
 }
 
@@ -129,7 +130,7 @@ function renderWarmup(m, fig) {
       ${fig(t('Bonus', '红包'), ringgit(wu.amount))}
       ${fig(t('Sent', '已转'), ringgit(wu.paidOn ? wu.amount : 0))}
     </div>
-    <p class="bought"><span>${t("Extra, on top of week 1. Doesn't count toward the RM1,000.", '第一周之外额外给的，不算进 RM1,000。')}</span></p>
+    <p class="bought"><span>${t(`Extra, on top of week 1. Doesn't count toward the ${ringgit(m.cap)} weekly cap.`, `第一周之外额外给的，不算进每周 ${ringgit(m.cap)} 的上限。`)}</span></p>
   </article>`;
 }
 

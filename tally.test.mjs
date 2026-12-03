@@ -32,25 +32,25 @@ test('a week under the cap is paid in full with nothing carried', () => {
   assert.equal(w.carryOut, 0);
 });
 
-test('a RM1,300 week pays RM1,000 and carries RM300', () => {
+test('a RM1,300 week pays the RM500 cap and carries RM800', () => {
   const t = tally(withWeeks(week(0, 1300)));
-  assert.equal(ringgit(t.current.due), 'RM1,000.00');
-  assert.equal(ringgit(t.carried), 'RM300.00');
-  assert.equal(t.weeksToClear, 1);
+  assert.equal(ringgit(t.current.due), 'RM500.00');
+  assert.equal(ringgit(t.carried), 'RM800.00');
+  assert.equal(t.weeksToClear, 2);
 });
 
 test('carried debt is paid from the next week while there is room under the cap', () => {
-  const w2 = tally(withWeeks(week(0, 1300), week(0, 200))).weeks[1];
-  assert.equal(ringgit(w2.carryIn), 'RM300.00');
-  assert.equal(ringgit(w2.due), 'RM500.00');
+  const w2 = tally(withWeeks(week(0, 600), week(0, 200))).weeks[1];
+  assert.equal(ringgit(w2.carryIn), 'RM100.00');
+  assert.equal(ringgit(w2.due), 'RM300.00');
   assert.equal(w2.carryOut, 0);
 });
 
 test('a viral week leaves debt that clears over many weeks', () => {
   const t = tally(withWeeks(week(200000, 6000)));
   assert.equal(ringgit(t.current.earned), 'RM26,000.00');
-  assert.equal(ringgit(t.carried), 'RM25,000.00');
-  assert.equal(t.weeksToClear, 25);
+  assert.equal(ringgit(t.carried), 'RM25,500.00');
+  assert.equal(t.weeksToClear, 51);
 });
 
 test('follows come from follower growth, and regaining lost followers is not paid twice', () => {

@@ -1,6 +1,6 @@
 {
   "rates": { "views": 0.1, "likes": 1, "saves": 2, "shares": 2, "reposts": 4, "follows": 6 },
-  "weeklyCap": 1000,
+  "weeklyCap": 500,
   "start": "2026-12-04",
   "followersAtStart": 429,
   "warmup": {
