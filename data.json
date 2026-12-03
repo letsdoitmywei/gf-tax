@@ -1,0 +1,18 @@
+{
+  "rates": { "views": 0.05, "likes": 1, "saves": 2, "shares": 2, "reposts": 4, "follows": 6 },
+  "weeklyCap": 1000,
+  "start": "2026-12-04",
+  "followersAtStart": 429,
+  "warmup": {
+    "counts": { "views": 2180, "likes": 72, "saves": 2, "shares": 4, "reposts": 1, "follows": 1 },
+    "paidOn": null
+  },
+  "weeks": [
+    {
+      "counts": { "views": 0, "likes": 0, "saves": 0, "shares": 0, "reposts": 0 },
+      "followers": 429,
+      "paidOn": null,
+      "bought": null
+    }
+  ]
+}

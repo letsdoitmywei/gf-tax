@@ -1,0 +1,31 @@
+{
+  "asOf": "2026-12-21",
+  "rates": { "views": 0.05, "likes": 1, "saves": 2, "shares": 2, "reposts": 4, "follows": 6 },
+  "weeklyCap": 1000,
+  "start": "2026-12-04",
+  "followersAtStart": 429,
+  "warmup": {
+    "counts": { "views": 2180, "likes": 72, "saves": 2, "shares": 4, "reposts": 1, "follows": 1 },
+    "paidOn": "2026-12-04"
+  },
+  "weeks": [
+    {
+      "counts": { "views": 2640, "likes": 91, "saves": 6, "shares": 9, "reposts": 2 },
+      "followers": 441,
+      "paidOn": "2026-12-11",
+      "bought": { "en": "Two weeks of bubble tea and a new phone case", "zh": "两周的珍奶和一个新手机壳" }
+    },
+    {
+      "counts": { "views": 48200, "likes": 1930, "saves": 120, "shares": 310, "reposts": 22 },
+      "followers": 1052,
+      "paidOn": "2026-12-18",
+      "bought": { "en": "Flights to see me over Christmas", "zh": "圣诞节飞来看我的机票" }
+    },
+    {
+      "counts": { "views": 9100, "likes": 340, "saves": 18, "shares": 41, "reposts": 5 },
+      "followers": 1130,
+      "paidOn": null,
+      "bought": null
+    }
+  ]
+}
